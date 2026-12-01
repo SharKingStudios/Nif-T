@@ -1,236 +1,67 @@
 <p align="center">
-  <img src="./Renders/banner.png" alt="Banner"/>
+  <img src="./Renders/banner.png" alt="Nif-T PCB render" width="100%" />
 </p>
 
-# Nif-T - An all in one smart home automation board
+# Nif-T - An All-in-One Smart-Home Automation Board
 
-### A No-Nonsense Ethernet + PoE Smart-Home Controller
+### Wired relay control for Home Assistant projects.
 
----
+Nif-T is an ESP32-based smart-home controller built around eight relay outputs, Ethernet, and Power over Ethernet. It puts the controller, its network connection, and its physical outputs on a single board for automation projects that need to switch real devices.
 
-## Renders  
-*Visuals because everyone loves eye candy.*
+I created Nif-T partly because I wanted to figure out how ethernet worked  by trying my hand at a practical implementation. Also, since this board has POE, it means that I can have this board working in an area further from any networks and all I need to run to that area is a single Ethernet cable.
 
-![Side PCB Render](/Renders/sidePCBRender.png)
-![Top PCB Render](/Renders/topPCBRender.png)
-![Bottom PCB Render](/Renders/bottomPCBRender.png)
-![Routing Glamour Shot](/Renders/PCBRender.png)
-![Schematic Picture](/Renders/schematicRoot.png)
-![Schematic Picture](/Renders/schematicPowerAndIO.png)
+> **Where this project is at:** The board is built and the project is otherwise complete. Ethernet is the one known hardware issue and is tracked in [Issue #1](https://github.com/SharKingStudios/Nif-T/issues/1).
 
-> *The middle ground planes are hidden in the PCB Routing render*
+## Renders
 
----
+<p align="center">
+  <img src="./Renders/topPCBRender.png" alt="Top PCB render" width="100%" />
+  <img src="./Renders/bottomPCBRender.png" alt="Bottom PCB render" width="100%" />
+  <img src="./Renders/sidePCBRender.png" alt="Side PCB render" width="100%" />
+</p>
 
-## BOM  
-All the silicon, magnetics, and clicky-relay goodness live **[here](/BOM.csv)**.
+## Hardware Specifications
 
-**Main characters:**
-- **MCU:** ESP32-WROOM-32E
-- **Ethernet PHY:** LAN8720A (RMII, external 50 MHz oscillator)
-- **Power over Ethernet:** IEEE 802.3af PoE (on-board PD + isolation)
-- **Relays:** 8× PCB-mount power relays
-- **RGB LEDs:** 10× SK6812 Mini
-- **Buzzer:** On-board piezo
-- **User Input:** Programmable user button
-- **Connectivity:** Ethernet (primary), USB-UART for flashing/debug
-- **Power:** PoE-powered with on-board regulation for ESP32 + peripherals
-- **Misc:** Boot circuitry, reset logic, pull-ups, decoupling, and other necessary magic
+| Specification | Details |
+| :--- | :--- |
+| Microcontroller | ESP32-WROOM-32E-N8 |
+| Network interface | LAN8720A Ethernet PHY with an RJ45 connector with integrated magnetics |
+| Power | IEEE 802.3af PoE and onboard power regulation |
+| Outputs | Eight Omron G5NB 5 V relay channels with terminal-block connections |
+| Status and input | Ten SK6812 RGB LEDs, a piezo buzzer, and a user button |
+| Programming | USB-C connector with CH340C USB-to-UART bridge |
+| PCB | 100 x 100 mm, four copper layers |
 
-(See `BOM.md` for full part values, footprints, and sourcing.)
+The complete bill of materials is available in [BOM.csv](./BOM.csv).
 
----
+## Firmware
 
-## What is this?
+[`Firmware/Nif-T_firmware/`](./Firmware/Nif-T_firmware/) is an Arduino sketch for MQTT control over Ethernet. It publishes Home Assistant MQTT discovery data for the relay outputs and the RGBW LED group.
 
-**Nif-T** is a **wired smart-home automation controller** built around an **ESP32-WROOM-32E**, designed to be the thing that actually flips real switches when you ask your house to do something.
+[`Firmware/NifTwebserver/`](./Firmware/NifTwebserver/) is a separate Arduino web-server implementation for testing the board, configured for Wi-Fi by default. It provides local relay, LED, buzzer, and pin control through a browser interface.
 
-It’s meant for:
-- **Lights**
-- **Outlets**
-- **Relays**
-- **Buzzers**
-- **Addressable LEDs**
-- And other “turn this on when I say so” tasks
+The board assigns GPIO16 to both relay 8 and the buzzer. Each firmware option must select which function owns that shared pin.
 
-Unlike a lot of Wi-Fi-only smart devices, **Nif-T speaks Ethernet** — and it can be powered over the same cable using **PoE**. One cable in, automation out.
+## Testing & Results
 
-At a high level, Nif-T:
-- Exposes **physical relays and LEDs**
-- Talks to **Home Assistant**
-- Which then talks to **Google Home**
-- So you can say things like:
+The final board was assembled and tested. Its features work as intended except for Ethernet, which is not functional and remains the project's outstanding hardware issue.
 
-> *“Hey Google, turn on the big light.”*
+Ethernet does not work on the assembled board. [Issue #1](https://github.com/SharKingStudios/Nif-T/issues/1) documents a schematic review and several potential fixes, including the LAN8720A clock-selection strap, LED series resistors, and the PHY reset pull resistor.
 
-…and something actually happens.
+## Contributing
 
----
+Ideas, improvements, design reviews, and constructive roasting are welcome.
 
-## Features
-
-### Relay Control
-- **8× independent relay outputs**
-- Designed for:
-  - Lighting circuits
-  - Power control
-  - Low-voltage automation tasks
-- Each relay is individually addressable via firmware
-- Can be controlled via:
-  - MQTT
-  - Home Assistant
-  - Google Home (through HA)
-
-*(Please don’t hot-switch mains unless you know what you’re doing.)*
-
----
-
-### Ethernet + PoE
-Because reliability matters — and wall warts are annoying.
-
-- **LAN8720A Ethernet PHY**
-  - RMII interface
-  - Dedicated 50 MHz oscillator on the PHY
-- **IEEE 802.3af Power over Ethernet**
-  - Single-cable power + data
-  - On-board PD controller and isolation
-  - Clean DC rails generated locally
-- No Wi-Fi congestion
-- No random disconnects
-- No external power brick required
-
-Plug in Ethernet. That’s it.
-
----
-
-### RGB Status LEDs
-Because silent boards are boring.
-
-- **10× SK6812 Mini (GRBW) LEDs**
-- Can indicate:
-  - Network status
-  - MQTT / Home Assistant connection
-  - Relay activity
-  - Boot / error states
-  - Or just run rainbow animations for morale
-- Fully firmware-controlled
-
----
-
-### Buttons & Feedback
-- **User button**
-  - Can be mapped to:
-    - Toggle a relay
-    - Enter config mode
-    - Trigger a scene
-- **On-board buzzer**
-  - Boot beeps
-  - Error alerts
-  - Confirmation chirps
-  - Mildly annoying sounds (optional but encouraged)
-
----
-
-## Connectivity & IO
-
-- **ESP32-WROOM-32E**
-  - Dual-core MCU
-  - Plenty of GPIO for:
-    - Relays
-    - LEDs
-    - Buttons
-    - Buzzers
-- **USB-UART**
-  - Firmware flashing
-  - Serial debugging
-- **Screw terminals**
-  - For relays and power connections that shouldn’t wiggle loose
-
----
-
-## Pin Highlights (High-Level)
-
-| Function        | Notes                                   |
-|-----------------|------------------------------------------|
-| Relays          | 8× GPIO-controlled outputs               |
-| LED Data        | SK6812 GRBW strip (10 LEDs)              |
-| Ethernet RMII   | LAN8720A w/ external 50 MHz oscillator   |
-| PoE Input       | IEEE 802.3af compliant                   |
-| User Button     | Input-only GPIO (external pull-ups)      |
-| Buzzer          | GPIO-driven piezo output                 |
-
-*(See schematic for full pin mapping and signal names.)*
-
----
-
-## How It Works
-
-At a high level:
-
-1. **You plug in Ethernet** (which also provides power via PoE)
-2. The **PoE PD negotiates power** and generates isolated DC rails
-3. The **ESP32 boots** and brings up Ethernet
-4. It connects to:
-   - An **MQTT broker** (usually Home Assistant)
-5. Home Assistant:
-   - Discovers Nif-T automatically
-   - Exposes relays and LEDs as entities
-6. Google Home talks to Home Assistant
-7. You talk to Google
-8. Nif-T clicks relays and blinks LEDs
-
----
-
-## Example Use Cases
-
-- “Hey Google, turn on the **workbench lights**”
-- “Turn off **everything downstairs**”
-- LED status strip that shows:
-  - Green = online
-  - Red = offline
-  - Blue = updating
-- Physical button toggles a relay *and* triggers a Home Assistant scene
-- Buzzer chirps when automations fire (or silently if you prefer)
-
----
-
-## Why?
-
-Because:
-- Wi-Fi smart plugs are flaky
-- Ethernet is king
-- PoE makes installs clean
-- And sometimes you just want a **solid, hackable, relay board** that plays nicely with modern home automation
-
-Nif-T exists to be:
-- Boring in the best way
-- Reliable
-- Predictable
-- And extremely easy to integrate into a real automation stack
-
----
-
-## Contribute
-
-Ideas, improvements, and constructive roasting welcome.
-
-- Open an **issue**
-- Submit a **PR**
-- Suggest features
-- Argue about relay counts
-
----
+Feel free to open an issue or submit a pull request. Feedback on the hardware, firmware, and overall design is appreciated, especially if you've spotted something I've overlooked.
 
 ## Disclaimer
 
-This project is open-source, built for fun, and tested only in theory.
+Nif-T is an experimental, open-source hardware project, not a commercially validated automation controller. It has been assembled and tested, but its reliability, electrical limits, and long-term operating behavior have yet to be evaluated.
 
-If you:
-- Wire mains incorrectly
-- Ignore clearance rules
-- Overload a relay
-- Or let the magic smoke out
+Working with relay-controlled loads, PoE power, and mains-connected equipment carries inherent risks. Use appropriate safety precautions when assembling, powering, or testing this hardware.
 
-That’s on you.
+If you wire mains incorrectly or let the magic smoke out, that's on you.
 
-Be careful, be smart, and enjoy having a house that actually listens.
+## License
+
+This project is released under the [MIT License](./LICENSE).
