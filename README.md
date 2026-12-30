@@ -10,7 +10,7 @@ Nif-T is an ESP32-based smart-home controller built around eight relay outputs, 
 
 I created Nif-T partly because I wanted to figure out how ethernet worked  by trying my hand at a practical implementation. Also, since this board has POE, it means that I can have this board working in an area further from any networks and all I need to run to that area is a single Ethernet cable.
 
-> **Where this project is at:** The board is built and the project is otherwise complete. Ethernet is the one known hardware issue and is tracked in [Issue #1](https://github.com/SharKingStudios/Nif-T/issues/1).
+> **Where this project is at:** The first board is built, and everything on it works except Ethernet. The design files in this repo now include the Ethernet fixes from [Issue #1](https://github.com/SharKingStudios/Nif-T/issues/1), but the revised board has not been built or tested yet.
 
 ## Renders
 
@@ -44,9 +44,9 @@ The board assigns GPIO16 to both relay 8 and the buzzer. Each firmware option mu
 
 ## Testing & Results
 
-The final board was assembled and tested. Its features work as intended except for Ethernet, which is not functional and remains the project's outstanding hardware issue.
+The first board was assembled and tested. Its features work as intended except for Ethernet, which does not work.
 
-Ethernet does not work on the assembled board. [Issue #1](https://github.com/SharKingStudios/Nif-T/issues/1) documents a schematic review and several potential fixes, including the LAN8720A clock-selection strap, LED series resistors, and the PHY reset pull resistor.
+A schematic review in [Issue #1](https://github.com/SharKingStudios/Nif-T/issues/1) (thanks to [jadam3k](https://github.com/jadam3k)) and a follow-up check against the LAN8720A datasheet found several faults. The current schematic, PCB, and Gerbers include these needed changes.
 
 ## Contributing
 

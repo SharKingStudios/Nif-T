@@ -4,12 +4,17 @@ RVT1E331M0810 (330uF 25V electrolytic),1,0.0540,0.54,https://www.lcsc.com/produc
 1N4148W-E3-08 (SOD-123 fast diode),8,0.0308,0.15,https://www.lcsc.com/product-detail/C241939.html
 CYA1040-33UH (33uH inductor),1,0.3195,1.60,https://www.lcsc.com/product-detail/C6364680.html
 DC-005-A200 (Barrel jack),1,0.1108,0.55,https://www.lcsc.com/product-detail/C720557.html
-0.22uF 0805,3,0.02,0.55,https://www.lcsc.com/product-detail/C5378.html
+0.22uF 0805,1,0.02,0.55,https://www.lcsc.com/product-detail/C5378.html
+18pF C0G 0805 (crystal load),2,0.0066,0.66,https://www.lcsc.com/product-detail/C1797.html
+470pF 0805 (VDDCR),1,0.0063,0.63,https://www.lcsc.com/product-detail/C1743.html
 Power LED 0805 (D3),1,0.02,0.66,https://www.lcsc.com/product-detail/C7371915.html
 12.1k ohm 0805 (R1),1,0.03,0.73,https://www.lcsc.com/product-detail/C865169.html
 22 ohm 0805 (R2),1,0.002,0.20,https://www.lcsc.com/product-detail/C17561.html
 49.9 ohm 0805,4,0.002,0.18,https://www.lcsc.com/product-detail/C2933455.html
 5.1k ohm 0805,2,0.002,0.19,https://www.lcsc.com/product-detail/C27834.html
+330 ohm 0805 (RJ45 LEDs),2,0.0029,0.29,https://www.lcsc.com/product-detail/C17630.html
+1.5k ohm 0805 (MDIO pull-up),1,0.0027,0.27,https://www.lcsc.com/product-detail/C4310.html
+4.7k ohm 0805 (PHY reset pull-down),1,0.0024,0.24,https://www.lcsc.com/product-detail/C17673.html
 10k ohm 0805,6,0.002,0.19,https://www.lcsc.com/product-detail/C84376.html
 200 ohm 0805,1,0.002,0.14,https://www.lcsc.com/product-detail/C2933534.html
 Crystal Oscillator X322525MOB4SI,1,0.07,0.68,https://www.lcsc.com/product-detail/C9006.html
@@ -25,7 +30,7 @@ FST-1230 (Buzzer),1,0.46,0.46,https://www.lcsc.com/product-detail/C391037.html
 SS54 (Schottky diode),3,0.05,0.43,https://www.lcsc.com/product-detail/C22452.html
 SK6812 RGB LED (5050),10,0.09,0.86,https://www.lcsc.com/product-detail/C5378720.html
 CL21B104KBCNNNC (0.1uF 50V X7R 0805),7,0.006,0.30,https://www.lcsc.com/product-detail/C1711.html
-CL21B105KBFNNNE (1uF 50V X7R 0805),3,0.009,0.18,https://www.lcsc.com/product-detail/C28323.html
+CL21B105KBFNNNE (1uF 50V X7R 0805),4,0.009,0.18,https://www.lcsc.com/product-detail/C28323.html
 CL21A106KAYNNNE (10uF 25V X5R 0805),5,0.01,0.20,https://www.lcsc.com/product-detail/C15850.html
 BLM21PG221SN1D (ferrite bead),1,0.02,0.82,https://www.lcsc.com/product-detail/C85840.html
 S8050 NPN transistor,8,0.0057,0.57,https://www.lcsc.com/product-detail/C916390.html
@@ -41,10 +46,10 @@ MST-12D18G4 SPDT Slide Switch,1,0.08,0.36,https://www.lcsc.com/product-detail/C4
 ,,,,
 SK6812MINI-HS (extra for dif proj),80,0.08,6.18,https://www.lcsc.com/product-detail/C2922787.html
 ,,,,
-LCSC Merchandise Subtotal,,,,41.96
+LCSC Merchandise Subtotal,,,,44.05
 LCSC Shipping Estimate,,,,15.12
 LCSC Taxes Buffer,,,,5.00
-LCSC Total,,,,62.08
+LCSC Total,,,,64.17
 ,,,,
 JLCPCB Fabrication,5,,,2.00
 JLCPCB Stencil,1,,,7.00
@@ -52,6 +57,6 @@ JLCPCB Shipping Estimate,,,,16.50
 JLCPCB Taxes Buffer,,,,3.00
 JLCPCB Total,,,,28.50
 ,,,,
-Grand Total,,,,90.58
+Grand Total,,,,92.67
 ,,,,
 Reimbursement amount,,,,6.18

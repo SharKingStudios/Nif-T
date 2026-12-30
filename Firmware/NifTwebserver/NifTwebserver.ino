@@ -46,7 +46,7 @@ static const int PIN_AUX3 = 35;
   #define ETH_PHY_ADDR  PIN_ETH_ADDR
   #define ETH_PHY_MDC   PIN_ETH_MDC
   #define ETH_PHY_MDIO  PIN_ETH_MDIO
-  #define ETH_PHY_POWER -1
+  #define ETH_PHY_POWER PIN_ETH_POWER_OR_RESET  // 8720RST is pulled low, so the driver must release it
   #define ETH_CLK_MODE  ETH_CLOCK_GPIO0_IN
   #include <ETH.h>
 #endif

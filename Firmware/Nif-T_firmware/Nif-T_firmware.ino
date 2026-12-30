@@ -410,16 +410,28 @@ void setup() {
   // Ethernet
   WiFi.onEvent(WiFiEvent);
 
-  // IMPORTANT: clock mode uses GPIO0 OUT 50MHz as you specified
-  // LAN8720A, PHY addr 0, reset/power pin on GPIO5
+  // Clock mode: the LAN8720A drives the 50MHz RMII clock into GPIO0 (nINTSEL strapped low).
+  // PHY addr 0. 8720RST (GPIO5) is pulled low on the board, so the PHY stays in reset
+  // until the driver releases it here.
+#if ESP_ARDUINO_VERSION_MAJOR >= 3
+  ETH.begin(
+    ETH_PHY_LAN8720,         // type
+    PIN_ETH_ADDR,            // phy_addr
+    PIN_ETH_MDC,             // mdc
+    PIN_ETH_MDIO,            // mdio
+    PIN_ETH_POWER_OR_RESET,  // power / reset pin
+    ETH_CLOCK_GPIO0_IN       // clock mode (GPIO0 inputs 50MHz)
+  );
+#else
   ETH.begin(
     PIN_ETH_ADDR,            // phy_addr
-    PIN_ETH_POWER_OR_RESET,  // power / reset pin (or -1 if not used)
+    PIN_ETH_POWER_OR_RESET,  // power / reset pin
     PIN_ETH_MDC,             // mdc
     PIN_ETH_MDIO,            // mdio
     ETH_PHY_LAN8720,         // type
     ETH_CLOCK_GPIO0_IN       // clock mode (GPIO0 inputs 50MHz)
   );
+#endif
 
 
 
